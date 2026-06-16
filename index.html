@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dove andiamo? 🌍</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07070f;color:#f0ede8;font-family:'Inter',system-ui,sans-serif;min-height:100vh}
+::-webkit-scrollbar{height:2px;width:2px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:2px}
+.nav{position:sticky;top:0;z-index:100;background:rgba(7,7,15,0.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.05);padding:10px 12px;display:flex;gap:6px;overflow-x:auto;align-items:center}
+.nb{background:transparent;border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:5px 12px;color:#f0ede8;cursor:pointer;font-size:12px;white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:5px;font-family:inherit;transition:all 0.2s}
+.nc{background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.35);border-radius:20px;padding:5px 12px;color:#f0ede8;cursor:pointer;font-size:12px;white-space:nowrap;flex-shrink:0;font-family:inherit;font-weight:500}
+.card{padding:22px 16px 130px;max-width:720px;margin:0 auto}
+.dotnav{position:fixed;bottom:0;left:0;right:0;background:rgba(7,7,15,0.97);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,0.05);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;z-index:100}
+.arr{border-radius:10px;padding:9px 16px;color:#f0ede8;cursor:pointer;font-size:13px;font-weight:500;font-family:inherit;transition:all 0.2s}
+.arr:disabled{color:rgba(240,237,232,0.25);cursor:default;background:transparent!important;border-color:rgba(255,255,255,0.08)!important}
+.pm{width:100%;height:230px;border-radius:16px;overflow:hidden;margin-bottom:8px;position:relative;background:#1a1a2e}
+.pm img{width:100%;height:100%;object-fit:cover;display:block}
+.pl{position:absolute;bottom:10px;left:12px;background:rgba(0,0,0,0.55);backdrop-filter:blur(6px);border-radius:20px;padding:4px 12px;font-size:12px;color:rgba(255,255,255,0.9);font-weight:500}
+.pc{position:absolute;bottom:10px;right:12px;background:rgba(0,0,0,0.45);backdrop-filter:blur(6px);border-radius:20px;padding:4px 10px;font-size:11px;color:rgba(255,255,255,0.7)}
+.tr{display:flex;gap:8px}
+.th{flex:1;height:72px;border-radius:10px;overflow:hidden;cursor:pointer;background:#1a1a2e;outline:2.5px solid transparent;outline-offset:2px;transition:all 0.2s}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.sr{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.is{display:flex;gap:12px;margin-bottom:16px;align-items:flex-start}
+.db{color:white;border-radius:6px;padding:3px 9px;font-size:10px;font-weight:700;flex-shrink:0;margin-top:2px}
+.yt{display:flex;align-items:center;justify-content:center;gap:10px;background:#CC0000;color:white;text-decoration:none;border-radius:12px;padding:14px 20px;font-weight:600;font-size:14px;margin-bottom:6px;box-shadow:0 4px 20px rgba(204,0,0,0.35);font-family:inherit}
+.tv{padding:16px 12px 80px}
+.tw{overflow-x:auto;border-radius:14px;border:1px solid rgba(255,255,255,0.06)}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}
+th{padding:12px 8px;color:rgba(240,237,232,0.4);font-weight:600;font-size:10px;letter-spacing:0.08em;white-space:nowrap}
+td{padding:11px 8px;border-top:1px solid rgba(255,255,255,0.04)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const P="https://picsum.photos/seed/";
+const DESTS=[
+  {id:0,flag:"🇲🇽",country:"Messico",accent:"#E84C2B",accentBg:"rgba(232,76,43,0.12)",sub:"Mexico City · Oaxaca · Puerto Escondido",hl:"Tre facce del Messico in 11 giorni: la capitale più energica delle Americhe, Oaxaca capitale gastronomica mondiale e la costa Pacifica alternativa e selvaggia di Puerto Escondido",itin:[{d:"Gg 1–4",p:"Mexico City",t:"Quartieri Roma Norte e Condesa, street food incredibile, musei di Frida Kahlo e Diego Rivera"},{d:"Gg 5–7",p:"Oaxaca",t:"Mezcal nei bar locali, mercati zapotechi, cucina unica al mondo, rovine di Monte Albán"},{d:"Gg 8–11",p:"Puerto Escondido",t:"Surf sulla Zicatela, bar sulla spiaggia, notti alternative sulla costa Pacifica"}],sc:{"🎵 Nightlife":5,"🏔️ Avventura":4,"☀️ Clima agosto":3,"✨ Originalità x voi":3},clima:"🌤 Piogge brevi pomeridiane",icon:"🌆",imgs:[{u:P+"mex1/800/500",t:P+"mex1/220/150",c:"Mexico City"},{u:P+"mex2/800/500",t:P+"mex2/220/150",c:"Oaxaca"},{u:P+"mex3/800/500",t:P+"mex3/220/150",c:"Puerto Escondido"}]},
+  {id:1,flag:"🇯🇵",country:"Giappone",accent:"#E63946",accentBg:"rgba(230,57,70,0.12)",sub:"Tokyo · Kyoto · Osaka",hl:"Come atterrare su un altro pianeta. I festival estivi di agosto, la cerimonia del tè all'alba a Kyoto, street food a Osaka e una street culture a Tokyo senza eguali al mondo",itin:[{d:"Gg 1–5",p:"Tokyo",t:"Quartieri Shibuya e Shimokitazawa, festival Obon di agosto, street culture unica, mercati notturni"},{d:"Gg 6–8",p:"Kyoto",t:"Fushimi Inari all'alba, bambù di Arashiyama, templi nella nebbia, cerimonia del tè"},{d:"Gg 9–11",p:"Osaka",t:"Street food a Dotonbori, vita notturna a Shinsekai, day trip tra i cervi di Nara"}],sc:{"🎵 Nightlife":5,"🏔️ Avventura":4,"☀️ Clima agosto":2,"✨ Originalità x voi":5},clima:"⚠️ Caldo 33–36°C, rischio tifoni",icon:"🏯",imgs:[{u:P+"jpn1/800/500",t:P+"jpn1/220/150",c:"Tokyo"},{u:P+"jpn2/800/500",t:P+"jpn2/220/150",c:"Kyoto"},{u:P+"jpn3/800/500",t:P+"jpn3/220/150",c:"Osaka"}]},
+  {id:2,flag:"🇹🇷",country:"Turchia",accent:"#F59E0B",accentBg:"rgba(245,158,11,0.12)",sub:"Istanbul · Cappadocia",hl:"Istanbul ha il Bosforo, i minareti e i locali sul mare — una delle città più multistrato del mondo. La Cappadocia è surreale: mongolfiere all'alba su un paesaggio che sembra lunare",itin:[{d:"Gg 1–5",p:"Istanbul",t:"Locali alternativi a Karaköy e Beyoğlu, boat sul Bosforo, Bazar delle Spezie, Palazzo Topkapi"},{d:"Gg 6–11",p:"Cappadocia",t:"Mongolfiera all'alba su Göreme, trekking tra le rocce carsiche, notte in un cave hotel"}],sc:{"🎵 Nightlife":4,"🏔️ Avventura":3,"☀️ Clima agosto":5,"✨ Originalità x voi":3},clima:"☀️ Ottimo — 32°C secco",icon:"🕌",imgs:[{u:P+"trk1/800/500",t:P+"trk1/220/150",c:"Istanbul"},{u:P+"trk2/800/500",t:P+"trk2/220/150",c:"Cappadocia"},{u:P+"trk3/800/500",t:P+"trk3/220/150",c:"Istanbul — Bazar"}]},
+  {id:3,flag:"🇲🇾",country:"Malaysia & Borneo",accent:"#16A34A",accentBg:"rgba(22,163,74,0.12)",sub:"Kuala Lumpur · Borneo · Sipadan",hl:"Borneo è una delle ultime grandi giungle primordiali: orangutan selvatici in libertà, grotte enormi e immersioni tra le più belle al mondo. Pochi posti in Asia hanno ancora questa wildness",itin:[{d:"Gg 1–3",p:"Kuala Lumpur",t:"Rooftop bar con vista sulle Petronas Towers, quartiere Changkat, food scene straordinaria"},{d:"Gg 4–11",p:"Borneo",t:"Orangutan selvatici, trekking nella giungla primordiale, grotte di Mulu, immersioni a Sipadan"}],sc:{"🎵 Nightlife":3,"🏔️ Avventura":5,"☀️ Clima agosto":3,"✨ Originalità x voi":5},clima:"🌤 Buono sul versante est (Sabah)",icon:"🦧",imgs:[{u:P+"mly1/800/500",t:P+"mly1/220/150",c:"Kuala Lumpur"},{u:P+"mly2/800/500",t:P+"mly2/220/150",c:"Borneo — Giungla"},{u:P+"mly3/800/500",t:P+"mly3/220/150",c:"Borneo — Orangutan"}]},
+  {id:4,flag:"🇵🇪",country:"Perù",accent:"#DC2626",accentBg:"rgba(220,38,38,0.12)",sub:"Lima · Machu Picchu · Amazzonia",hl:"Agosto è la stagione secca perfetta per il Machu Picchu e il trekking inca. Lima è la capitale gastronomica del Sud America. Si chiude con 3 giorni di giungla amazzonica vera",itin:[{d:"Gg 1–3",p:"Lima",t:"Quartiere Barranco, ristoranti gourmet, vista sull'Oceano Pacifico, mercato di Surquillo"},{d:"Gg 4–7",p:"Cusco & Machu Picchu",t:"Salkantay Trek, Machu Picchu all'alba, mercati colorati di Pisac e Ollantaytambo"},{d:"Gg 8–11",p:"Amazzonia",t:"Lodge nella giungla, canoa sul Rio Madre de Dios, caimani e scimmie"}],sc:{"🎵 Nightlife":2,"🏔️ Avventura":5,"☀️ Clima agosto":5,"✨ Originalità x voi":4},clima:"☀️ Stagione secca — ideale",icon:"🦙",imgs:[{u:P+"pru1/800/500",t:P+"pru1/220/150",c:"Machu Picchu"},{u:P+"pru2/800/500",t:P+"pru2/220/150",c:"Lima"},{u:P+"pru3/800/500",t:P+"pru3/220/150",c:"Amazzonia"}]},
+  {id:5,flag:"🇰🇷",country:"Corea del Sud",accent:"#2563EB",accentBg:"rgba(37,99,235,0.12)",sub:"Seoul · Busan · Isola di Jeju",hl:"Seoul è una delle metropoli asiatiche più sottovalutate: ultra-moderna, sicura, con una scena culturale e culinaria esplosiva. Jeju è natura vulcanica, grotte di lava e spiagge nere",itin:[{d:"Gg 1–5",p:"Seoul",t:"Hongdae vivace, Itaewon multiculturale, mercati notturni, K-culture e street food"},{d:"Gg 6–8",p:"Busan",t:"Spiagge e bar sul mare, quartiere Gamcheon colorato, mercato del pesce di Jagalchi"},{d:"Gg 9–11",p:"Jeju Island",t:"Trekking sull'Hallasan, grotte di lava, spiagge di sabbia nera vulcanica"}],sc:{"🎵 Nightlife":4,"🏔️ Avventura":3,"☀️ Clima agosto":4,"✨ Originalità x voi":4},clima:"☀️ Buono — 30°C vivace",icon:"🏙️",imgs:[{u:P+"kor1/800/500",t:P+"kor1/220/150",c:"Seoul"},{u:P+"kor2/800/500",t:P+"kor2/220/150",c:"Busan"},{u:P+"kor3/800/500",t:P+"kor3/220/150",c:"Jeju Island"}]},
+  {id:6,flag:"🇹🇼",country:"Taiwan",accent:"#059669",accentBg:"rgba(5,150,105,0.12)",sub:"Taipei · Taroko Gorge · Kenting",hl:"Taroko Gorge è tra i canyon più spettacolari del pianeta: marmo bianco, cascate e trekking selvaggio. Taipei è la città più vibrante e friendly dell'Asia orientale",itin:[{d:"Gg 1–5",p:"Taipei",t:"Mercati notturni di Shilin, quartieri Da'an e Ximending, street food pazzesco, gente aperta"},{d:"Gg 6–8",p:"Taroko Gorge",t:"Trekking tra pareti di marmo bianco e cascate — tra i parchi più belli d'Asia"},{d:"Gg 9–11",p:"Kenting",t:"Spiagge tropicali, snorkeling nella barriera corallina, surf e relax"}],sc:{"🎵 Nightlife":4,"🏔️ Avventura":4,"☀️ Clima agosto":3,"✨ Originalità x voi":4},clima:"⚠️ Caldo e umido, qualche tifone",icon:"🏔️",imgs:[{u:P+"twn1/800/500",t:P+"twn1/220/150",c:"Taipei"},{u:P+"twn2/800/500",t:P+"twn2/220/150",c:"Taroko Gorge"},{u:P+"twn3/800/500",t:P+"twn3/220/150",c:"Kenting"}]},
+  {id:7,flag:"🇻🇳",country:"Vietnam",accent:"#C2185B",accentBg:"rgba(194,24,91,0.12)",sub:"Ho Chi Minh City · Hội An · Hạ Long Bay",hl:"Hạ Long Bay vale da sola un viaggio: 2000 isole rocciose, grotte e una notte su un junk tradizionale. Hội An di notte con le lanterne è un'esperienza difficile da dimenticare",itin:[{d:"Gg 1–3",p:"Ho Chi Minh City",t:"Bui Vien Street, bar locali, giro in moto, mercato Ben Thanh"},{d:"Gg 4–7",p:"Hội An",t:"Città magica di notte con lanterne colorate, beach club a Cua Dai, cucina Vietnamese"},{d:"Gg 8–11",p:"Hạ Long Bay",t:"Notte su un junk tra le rocce carsiche, kayak nelle grotte, alba sulla baia"}],sc:{"🎵 Nightlife":3,"🏔️ Avventura":5,"☀️ Clima agosto":3,"✨ Originalità x voi":4},clima:"🌤 Al sud ok, al nord più umido",icon:"⛵",imgs:[{u:P+"vnm1/800/500",t:P+"vnm1/220/150",c:"Hạ Long Bay"},{u:P+"vnm2/800/500",t:P+"vnm2/220/150",c:"Hội An"},{u:P+"vnm3/800/500",t:P+"vnm3/220/150",c:"Ho Chi Minh City"}]},
+  {id:8,flag:"🇨🇻",country:"Capo Verde",accent:"#0891B2",accentBg:"rgba(8,145,178,0.12)",sub:"Sal · Mindelo · Santo Antão",hl:"Santo Antão ha uno dei trekking più scenografici dell'Atlantico: canyon verdi verticali e villaggi sospesi. Agosto è perfetto — 28°C con l'aliseo, spiagge selvagge e musica creola nell'aria",itin:[{d:"Gg 1–4",p:"Sal & Mindelo",t:"Serate di funana e morna nei locali di Mindelo, spiagge bianche di Santa Maria, kitesurf"},{d:"Gg 5–11",p:"Santo Antão",t:"Trekking spettacolare tra canyon verdi e villaggi isolati, piantagioni di canna da zucchero"}],sc:{"🎵 Nightlife":4,"🏔️ Avventura":4,"☀️ Clima agosto":5,"✨ Originalità x voi":5},clima:"☀️ Perfetto — 28°C con aliseo",icon:"🌊",imgs:[{u:P+"cpv1/800/500",t:P+"cpv1/220/150",c:"Sal"},{u:P+"cpv2/800/500",t:P+"cpv2/220/150",c:"Santo Antão"},{u:P+"cpv3/800/500",t:P+"cpv3/220/150",c:"Mindelo"}]},
+  {id:9,flag:"🇪🇨",country:"Ecuador & Galápagos",accent:"#F59E0B",accentBg:"rgba(245,158,11,0.12)",sub:"Quito · Cotopaxi · Isole Galápagos",hl:"Le Galápagos in stagione secca: iguana marine, pinguini e leoni marini a pochi metri — animali che non hanno paura dell'uomo. Il Cotopaxi è un vulcano attivo a quasi 6000m",itin:[{d:"Gg 1–3",p:"Quito",t:"Centro storico coloniale UNESCO, cucina ecuadoriana, quartiere La Mariscal"},{d:"Gg 4–5",p:"Cotopaxi",t:"Trekking sul vulcano attivo a 5897m — cenere nera, ghiaccio e paesaggio lunare"},{d:"Gg 6–11",p:"Galápagos",t:"Iguana marine, pinguini, leoni marini, tartarughe giganti in stagione secca ideale"}],sc:{"🎵 Nightlife":3,"🏔️ Avventura":5,"☀️ Clima agosto":5,"✨ Originalità x voi":5},clima:"☀️ Stagione secca — il momento più bello",icon:"🦎",imgs:[{u:P+"ecu1/800/500",t:P+"ecu1/220/150",c:"Galápagos"},{u:P+"ecu2/800/500",t:P+"ecu2/220/150",c:"Cotopaxi"},{u:P+"ecu3/800/500",t:P+"ecu3/220/150",c:"Galápagos — Fauna"}]},
+  {id:10,flag:"🇹🇿",country:"Tanzania & Zanzibar",accent:"#16A34A",accentBg:"rgba(22,163,74,0.12)",sub:"Zanzibar · Stone Town · Serengeti",hl:"Agosto è il mese della Grande Migrazione degli gnu nel Serengeti — lo spettacolo naturale più grande del pianeta. Zanzibar: spiagge paradisiache e Stone Town, labirinto di storia e spezie",itin:[{d:"Gg 1–7",p:"Zanzibar",t:"Stone Town nei vicoli tra musica e bar locali, beach club a Nungwi, immersioni corallina"},{d:"Gg 8–11",p:"Safari Serengeti",t:"Piena stagione della Grande Migrazione: gnu, leoni, ghepardi nella savana infinita"}],sc:{"🎵 Nightlife":3,"🏔️ Avventura":5,"☀️ Clima agosto":5,"✨ Originalità x voi":5},clima:"☀️ Stagione secca — periodo perfetto",icon:"🦁",imgs:[{u:P+"tnz1/800/500",t:P+"tnz1/220/150",c:"Zanzibar"},{u:P+"tnz2/800/500",t:P+"tnz2/220/150",c:"Serengeti"},{u:P+"tnz3/800/500",t:P+"tnz3/220/150",c:"Stone Town"}]},
+  {id:11,flag:"🇧🇴",country:"Bolivia",accent:"#D97706",accentBg:"rgba(217,119,6,0.12)",sub:"La Paz · Salar de Uyuni · Amazzonia",hl:"Il Salar de Uyuni — il deserto di sale più grande del mondo con il riflesso del cielo — è forse il paesaggio più surreale della Terra. La Strada della Morte in bici è adrenalina pura",itin:[{d:"Gg 1–3",p:"La Paz",t:"Quartiere Sopocachi, funicolari panoramiche, Mercado de las Brujas, quota 3600m"},{d:"Gg 4–5",p:"Strada della Morte",t:"In bici lungo la strada più pericolosa del mondo — adrenalina e cloud forest"},{d:"Gg 6–8",p:"Salar de Uyuni",t:"Deserto di sale con riflessi specchio, notte sotto le stelle, geyser e lagune colorate"},{d:"Gg 9–11",p:"Amazzonia",t:"Volo a Rurrenabaque, lodge in giungla, canoa sul Rio Beni, piranha fishing"}],sc:{"🎵 Nightlife":3,"🏔️ Avventura":5,"☀️ Clima agosto":5,"✨ Originalità x voi":5},clima:"☀️ Stagione secca — ideale per il Salar",icon:"🧂",imgs:[{u:P+"bol1/800/500",t:P+"bol1/220/150",c:"Salar de Uyuni"},{u:P+"bol2/800/500",t:P+"bol2/220/150",c:"Strada della Morte"},{u:P+"bol3/800/500",t:P+"bol3/220/150",c:"Amazzonia"}]},
+  {id:12,flag:"🇨🇦",country:"Canada",accent:"#EF4444",accentBg:"rgba(239,68,68,0.12)",sub:"Vancouver · Banff · Whistler",hl:"Banff in agosto è uno dei parchi naturali più spettacolari al mondo: laghi turchesi come il Lago Louise, ghiacciai e grizzly. Vancouver è una metropoli moderna tra oceano e montagne con una food scene straordinaria",itin:[{d:"Gg 1–4",p:"Vancouver",t:"Stanley Park, Gastown, Granville Island, cucina multiculturale eccezionale, serate a Yaletown"},{d:"Gg 5–8",p:"Banff & Lago Louise",t:"Lago Louise turchese mozzafiato, trekking sul ghiacciaio, avvistamento di orsi e alci"},{d:"Gg 9–11",p:"Whistler",t:"Mountain biking e hiking estivo, laghi alpini, village vivace con ottimi bar e ristoranti"}],sc:{"🎵 Nightlife":3,"🏔️ Avventura":5,"☀️ Clima agosto":5,"✨ Originalità x voi":3},clima:"☀️ Agosto perfetto — 25°C soleggiato",icon:"🍁",imgs:[{u:P+"can1/800/500",t:P+"can1/220/150",c:"Banff — Lago Louise"},{u:P+"can2/800/500",t:P+"can2/220/150",c:"Vancouver"},{u:P+"can3/800/500",t:P+"can3/220/150",c:"Whistler"}]},
+  {id:13,flag:"🇨🇷",country:"Costa Rica",accent:"#15803D",accentBg:"rgba(21,128,61,0.12)",sub:"Arenal · Monteverde · Manuel Antonio · Nosara",hl:"La biodiversità più concentrata della Terra in un paese piccolo come una regione italiana: vulcani attivi, giungle con bradipi e tucani, spiagge selvagge sia sul Pacifico che sui Caraibi",itin:[{d:"Gg 1–2",p:"San José",t:"Arrivo, cucina tica, mercato centrale, primo contatto con la natura tropicale"},{d:"Gg 3–6",p:"Arenal & Monteverde",t:"Vulcano Arenal attivo, hot springs naturali, zip-lining nella foresta nuvolosa, ponti sospesi"},{d:"Gg 7–11",p:"Manuel Antonio & Nosara",t:"Parco nazionale con scimmie in spiaggia, surf a Nosara, tramonto sulla costa Pacifica"}],sc:{"🎵 Nightlife":3,"🏔️ Avventura":5,"☀️ Clima agosto":3,"✨ Originalità x voi":4},clima:"🌤 Stagione verde — piogge pomeridiane, non bloccanti",icon:"🦥",imgs:[{u:P+"cri1/800/500",t:P+"cri1/220/150",c:"Vulcano Arenal"},{u:P+"cri2/800/500",t:P+"cri2/220/150",c:"Monteverde"},{u:P+"cri3/800/500",t:P+"cri3/220/150",c:"Manuel Antonio"}]},
+  {id:14,flag:"🇺🇸",country:"Hawaii",accent:"#F97316",accentBg:"rgba(249,115,22,0.12)",sub:"Oahu · Maui · Big Island",hl:"Il Big Island ha un vulcano attivo con lava rossa che scende nell'oceano — unico al mondo. Maui ha le spiagge più belle del Pacifico. Agosto è il mese d'oro: sole garantito, mare caldo, surf epico",itin:[{d:"Gg 1–4",p:"Oahu",t:"Waikiki beach, snorkeling nella baia di Hanauma, hike Diamond Head, North Shore surf"},{d:"Gg 5–7",p:"Maui",t:"Road to Hana tra cascate e giungla, Haleakalā all'alba sul cratere dormiente, Kaanapali"},{d:"Gg 8–11",p:"Big Island",t:"Lava attiva nel Parco Nazionale dei Vulcani, spiagge nere vulcaniche, mante giganti"}],sc:{"🎵 Nightlife":4,"🏔️ Avventura":5,"☀️ Clima agosto":5,"✨ Originalità x voi":3},clima:"☀️ Perfetto — soleggiato, caldo, mare ideale",icon:"🌺",imgs:[{u:P+"hwi1/800/500",t:P+"hwi1/220/150",c:"Big Island — Lava"},{u:P+"hwi2/800/500",t:P+"hwi2/220/150",c:"Maui"},{u:P+"hwi3/800/500",t:P+"hwi3/220/150",c:"Oahu — Hanauma Bay"}]},
+  {id:15,flag:"🇵🇷",country:"Porto Rico",accent:"#C2185B",accentBg:"rgba(194,24,91,0.12)",sub:"San Juan · Vieques · El Yunque",hl:"San Juan è una delle città più vivaci dei Caraibi: architettura coloniale colorata, salsa e gastronomia creativa. Vieques ha una baia bioluminescente unica al mondo — l'acqua brilla di blu nella notte",itin:[{d:"Gg 1–5",p:"San Juan",t:"Old San Juan con i forti coloniali colorati, Condado e Santurce per la vita notturna, gastronomia"},{d:"Gg 6–8",p:"Vieques",t:"Baia bioluminescente di notte in kayak trasparente, spiagge deserte, Playa Negra"},{d:"Gg 9–11",p:"El Yunque & costa est",t:"Unica foresta pluviale tropicale degli USA, cascate, pappagalli, spiagge caraibiche"}],sc:{"🎵 Nightlife":5,"🏔️ Avventura":4,"☀️ Clima agosto":3,"✨ Originalità x voi":4},clima:"⚠️ Caldo e umido, inizio stagione uragani",icon:"💃",imgs:[{u:P+"pri1/800/500",t:P+"pri1/220/150",c:"Old San Juan"},{u:P+"pri2/800/500",t:P+"pri2/220/150",c:"Vieques"},{u:P+"pri3/800/500",t:P+"pri3/220/150",c:"El Yunque"}]},
+  {id:16,flag:"🇵🇦",country:"Panama",accent:"#F59E0B",accentBg:"rgba(245,158,11,0.12)",sub:"Panama City · Bocas del Toro · San Blas",hl:"Le isole San Blas — gestite dalla popolazione Kuna indigena — sono tra le più belle e autentiche dei Caraibi. Panama City è una metropoli moderna a due passi dalla giungla e dal Canale più famoso al mondo",itin:[{d:"Gg 1–4",p:"Panama City",t:"Casco Viejo coloniale, Canale di Panama dal vivo con le chiuse, skyline moderno, cucina fusion"},{d:"Gg 5–7",p:"Bocas del Toro",t:"Arcipelago caraibico con spiagge, snorkeling tra stelle marine, bar su palafitta sull'acqua"},{d:"Gg 8–11",p:"Isole San Blas",t:"Arcipelago Kuna: capanne su isole di palme, pesca con i locali, acque cristalline incontaminate"}],sc:{"🎵 Nightlife":4,"🏔️ Avventura":5,"☀️ Clima agosto":3,"✨ Originalità x voi":5},clima:"🌤 Stagione umida ma Bocas e San Blas ok",icon:"🚢",imgs:[{u:P+"pan1/800/500",t:P+"pan1/220/150",c:"Panama City"},{u:P+"pan2/800/500",t:P+"pan2/220/150",c:"Bocas del Toro"},{u:P+"pan3/800/500",t:P+"pan3/220/150",c:"San Blas"}]},
+  {id:17,flag:"🇨🇱",country:"Cile — Atacama",accent:"#B91C1C",accentBg:"rgba(185,28,28,0.12)",sub:"Santiago · Deserto Atacama · Valle della Luna",hl:"L'Atacama è il deserto più arido del pianeta: crateri lunari, geyser all'alba, lagune di fenicotteri e i cieli stellati più belli del mondo. Agosto è ideale per il nord — la Patagonia è in pieno inverno da evitare",itin:[{d:"Gg 1–3",p:"Santiago",t:"Barrio Italia e Lastarria per la scena serale, mercato La Vega, vini cileni, Cerro San Cristóbal"},{d:"Gg 4–11",p:"Atacama — San Pedro",t:"Valle de la Luna al tramonto, geyser del Tatio all'alba, lagune con fenicotteri, stargazing eccezionale"}],sc:{"🎵 Nightlife":3,"🏔️ Avventura":5,"☀️ Clima agosto":3,"✨ Originalità x voi":4},clima:"⚠️ Atacama ottimo, Patagonia è inverno — da evitare",icon:"🌋",imgs:[{u:P+"chl1/800/500",t:P+"chl1/220/150",c:"Atacama — Valle della Luna"},{u:P+"chl2/800/500",t:P+"chl2/220/150",c:"Geyser del Tatio"},{u:P+"chl3/800/500",t:P+"chl3/220/150",c:"Santiago"}]}
+];
+
+let curr=0,view='card',ti={};
+
+function $i(id){return document.getElementById(id)}
+function esc(s){return encodeURIComponent(s)}
+
+function render(){
+  $i('app').innerHTML=renderNav()+' '+(view==='table'?renderTable():renderCard());
+  bind();
+}
+
+function renderNav(){
+  return`<div class="nav">${DESTS.map((d,i)=>{
+    const a=i===curr&&view==='card';
+    return`<button class="nb" data-i="${i}" style="${a?`background:${d.accent};border-color:${d.accent};box-shadow:0 0 12px ${d.accent}50;font-weight:600`:''}">${d.flag} <span style="opacity:${a?1:0.65}">${d.country.split(' ')[0]}</span></button>`;
+  }).join('')}<button class="nc ${view==='table'?'':''}` +
+  `" id="btnc" style="${view==='table'?'background:rgba(124,58,237,0.5)':''}">📊 Confronta</button></div>`;
+}
+
+function renderCard(){
+  const d=DESTS[curr],idx=ti[d.id]||0,img=d.imgs[idx];
+  return`<div class="card">
+    <div style="margin-bottom:18px">
+      <div style="font-size:46px;margin-bottom:4px">${d.flag}</div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:46px;font-weight:900;font-style:italic;color:#f0ede8;line-height:1.05;margin-bottom:8px">${d.country}</h1>
+      <div style="height:3px;width:52px;border-radius:2px;background:${d.accent};box-shadow:0 0 8px ${d.accent}80;margin-bottom:9px"></div>
+      <p style="color:rgba(240,237,232,0.45);font-size:13px">${d.sub}</p>
+    </div>
+    <div style="background:${d.accentBg};border:1px solid ${d.accent}28;border-radius:12px;padding:13px 16px;margin-bottom:22px;font-size:14px;line-height:1.65">
+      💡 <strong>Perché qui:</strong> ${d.hl}
+    </div>
+    <div style="margin-bottom:24px">
+      <div class="pm">
+        <img src="${img.u}" alt="${img.c}" onerror="this.style.display='none'">
+        <div class="pl">📍 ${img.c}</div>
+        <div class="pc">${idx+1} / 3</div>
+      </div>
+      <div class="tr">${d.imgs.map((im,i)=>`<div class="th" data-ti="${i}" style="outline:2.5px solid ${i===idx?d.accent:'transparent'};outline-offset:2px"><img src="${im.t}" alt="${im.c}" onerror="this.style.display='none'"></div>`).join('')}</div>
+    </div>
+    <div style="margin-bottom:22px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.15em;color:${d.accent};margin-bottom:14px;text-transform:uppercase">ITINERARIO PROPOSTO</div>
+      ${d.itin.map(s=>`<div class="is"><div class="db" style="background:${d.accent};box-shadow:0 2px 8px ${d.accent}50">${s.d}</div><div><div style="font-weight:600;font-size:14px;color:#f0ede8;margin-bottom:3px">${s.p}</div><div style="font-size:12.5px;color:rgba(240,237,232,0.55);line-height:1.65">${s.t}</div></div></div>`).join('')}
+    </div>
+    <div style="background:#0d0d1d;border:1px solid rgba(255,255,255,0.05);border-radius:14px;padding:17px 18px;margin-bottom:16px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.15em;color:${d.accent};margin-bottom:14px;text-transform:uppercase">VALUTAZIONE</div>
+      ${Object.entries(d.sc).map(([l,s])=>`<div class="sr"><span style="color:rgba(240,237,232,0.5);font-size:13px;min-width:148px;flex-shrink:0">${l}</span><div style="display:flex;gap:5px">${[1,2,3,4,5].map(i=>`<div style="width:10px;height:10px;border-radius:50%;background:${i<=s?d.accent:'rgba(255,255,255,0.1)'};${i<=s?`box-shadow:0 0 6px ${d.accent}70`:''}"></div>`).join('')}</div><span style="font-size:12px;font-weight:700;color:${d.accent};margin-left:4px">${s}/5</span></div>`).join('')}
+      <div style="margin-top:13px;padding-top:13px;border-top:1px solid rgba(255,255,255,0.05);font-size:13px;color:rgba(240,237,232,0.45)">Clima agosto: ${d.clima}</div>
+    </div>
+    <a href="https://www.youtube.com/results?search_query=${esc(d.country+' travel guide 4K vlog')}" target="_blank" class="yt"><span style="font-size:16px">▶</span> Guarda video su YouTube</a>
+  </div>
+  <div class="dotnav">
+    <button class="arr" id="btnp" ${curr===0?'disabled':''} style="background:${curr>0?DESTS[curr].accentBg:'transparent'};border:1px solid ${curr>0?DESTS[curr].accent+'35':'rgba(255,255,255,0.08)'}">← Prec</button>
+    <div style="display:flex;gap:5px;align-items:center">${DESTS.map((_,i)=>`<div data-gi="${i}" style="width:${i===curr?20:6}px;height:6px;border-radius:3px;background:${i===curr?DESTS[curr].accent:'rgba(255,255,255,0.14)'};cursor:pointer;transition:all 0.28s;${i===curr?`box-shadow:0 0 6px ${DESTS[curr].accent}`:''}"></div>`).join('')}</div>
+    <button class="arr" id="btnn" ${curr===DESTS.length-1?'disabled':''} style="background:${curr<DESTS.length-1?DESTS[curr].accentBg:'transparent'};border:1px solid ${curr<DESTS.length-1?DESTS[curr].accent+'35':'rgba(255,255,255,0.08)'}">Succ →</button>
+  </div>`;
+}
+
+function renderTable(){
+  const keys=["🎵 Nightlife","🏔️ Avventura","☀️ Clima agosto","✨ Originalità x voi"];
+  const top=DESTS.map(d=>({...d,tot:d.sc["🏔️ Avventura"]+d.sc["✨ Originalità x voi"]})).sort((a,b)=>b.tot-a.tot).slice(0,6);
+  return`<div class="tv">
+    <button id="btnb" style="background:none;border:none;color:rgba(240,237,232,0.6);cursor:pointer;font-size:13px;margin-bottom:22px;display:flex;align-items:center;gap:6px;padding:0;font-family:inherit">← Torna alle destinazioni</button>
+    <h2 style="font-family:'Playfair Display',serif;font-size:30px;font-style:italic;font-weight:900;color:#f0ede8;margin-bottom:6px">Riepilogo Comparativo</h2>
+    <p style="color:rgba(240,237,232,0.4);font-size:13px;margin-bottom:24px">Scorri → per tutti i dati</p>
+    <div class="tw"><table>
+      <thead><tr style="background:rgba(255,255,255,0.03)"><th style="text-align:left;padding-left:14px">DESTINAZIONE</th>${keys.map(k=>`<th>${k}</th>`).join('')}<th style="text-align:left;padding-left:14px">CLIMA</th></tr></thead>
+      <tbody>${DESTS.map((d,i)=>`<tr style="background:${i%2===0?'transparent':'rgba(255,255,255,0.015)'}"><td style="padding:11px 14px;white-space:nowrap"><span style="font-size:15px;margin-right:7px">${d.flag}</span><span style="color:${d.accent};font-weight:600;font-size:13px">${d.country}</span></td>${keys.map(k=>`<td style="text-align:center"><div style="display:flex;justify-content:center;gap:3px;margin-bottom:3px">${[1,2,3,4,5].map(j=>`<div style="width:7px;height:7px;border-radius:50%;background:${j<=d.sc[k]?d.accent:'rgba(255,255,255,0.08)'}"></div>`).join('')}</div><div style="font-size:10px;color:rgba(240,237,232,0.35)">${d.sc[k]}/5</div></td>`).join('')}<td style="padding:11px 14px;color:rgba(240,237,232,0.55);font-size:11px;white-space:nowrap">${d.clima}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <div style="margin-top:28px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:16px 18px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;color:rgba(240,237,232,0.4);margin-bottom:14px;text-transform:uppercase">TOP — AVVENTURA + ORIGINALITÀ</div>
+      ${top.map((d,i)=>`<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:8px 10px;border-radius:8px;background:${i===0?d.accentBg:'transparent'};border:${i===0?`1px solid ${d.accent}30`:'none'}"><span style="color:rgba(240,237,232,0.3);font-size:12px;width:18px">#${i+1}</span><span style="font-size:20px">${d.flag}</span><span style="color:${d.accent};font-weight:600;font-size:14px;flex:1">${d.country}</span><span style="color:rgba(240,237,232,0.5);font-size:12px">${d.tot}/10</span></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function goTo(i){curr=i;view='card';render();}
+
+function bind(){
+  document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>goTo(+b.dataset.i)));
+  const bc=$i('btnc');if(bc)bc.addEventListener('click',()=>{view='table';render();});
+  const bp=$i('btnp');if(bp)bp.addEventListener('click',()=>{if(curr>0)goTo(curr-1);});
+  const bn=$i('btnn');if(bn)bn.addEventListener('click',()=>{if(curr<DESTS.length-1)goTo(curr+1);});
+  const bb=$i('btnb');if(bb)bb.addEventListener('click',()=>{view='card';render();});
+  document.querySelectorAll('[data-gi]').forEach(d=>d.addEventListener('click',()=>goTo(+d.dataset.gi)));
+  document.querySelectorAll('[data-ti]').forEach(d=>d.addEventListener('click',()=>{ti[curr]=+d.dataset.ti;render();}));
+}
+
+render();
+</script>
+</body>
+</html>
